@@ -860,6 +860,7 @@ async function saveMeetingNote(){
     historyLoadInFlight=false;
     await ensureSelectedHistory();
     loadMeetingData();
+    closeCustomerDetail();
   }catch(e){
     $('meetingNoteStatus').textContent='Kaydedilemedi: '+(e?.message||e);
   }finally{
@@ -925,7 +926,7 @@ async function saveCustomerRecordStatus(){
     }
   }catch(error){message.textContent='Kaydedilemedi: '+(error.message||error)}finally{button.disabled=false}
 }
-async function saveCustomerChanges(){try{$('customerSaveStatus').textContent='Kaydediliyor...';await saveCustomer();$('customerSaveStatus').textContent='Kaydedildi.'}catch(e){$('customerSaveStatus').textContent='Kaydedilemedi: '+(e?.message||e)}}
+async function saveCustomerChanges(){try{$('customerSaveStatus').textContent='Kaydediliyor...';await saveCustomer();$('customerSaveStatus').textContent='Kaydedildi.';closeCustomerDetail()}catch(e){$('customerSaveStatus').textContent='Kaydedilemedi: '+(e?.message||e)}}
 
 async function saveCustomer(){
   if(!selected)return;
